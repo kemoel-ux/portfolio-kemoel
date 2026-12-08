@@ -38,16 +38,22 @@ const player = document.querySelector('#film-player');
 const filmTitle = document.querySelector('#film-title');
 const filmInfo = document.querySelector('#film-info');
 const youtubeId = url => (String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1] || String(url).trim();
-const films = (window.FILMES || []).map(f => f.youtube
-  ? { ...f, yt: youtubeId(f.youtube), href: 'https://www.youtube.com/watch?v=' + youtubeId(f.youtube), capa: f.capa ? 'assets/filmes/' + f.capa : 'https://i.ytimg.com/vi/' + youtubeId(f.youtube) + '/hqdefault.jpg' }
-  : { ...f, href: 'assets/filmes/' + f.arquivo, capa: 'assets/filmes/' + (f.capa || f.arquivo.replace(/\.\w+$/, '.jpg')) });
+const instagramId = url => (String(url).match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/) || [])[1];
+const films = (window.FILMES || []).map(f => {
+  if (f.youtube) return { ...f, yt: youtubeId(f.youtube), href: 'https://www.youtube.com/watch?v=' + youtubeId(f.youtube), capa: f.capa ? 'assets/filmes/' + f.capa : 'https://i.ytimg.com/vi/' + youtubeId(f.youtube) + '/hqdefault.jpg' };
+  if (f.instagram) return { ...f, ig: instagramId(f.instagram), href: 'https://www.instagram.com/reel/' + instagramId(f.instagram) + '/', capa: f.capa ? 'assets/filmes/' + f.capa : '' };
+  return { ...f, href: 'assets/filmes/' + f.arquivo, capa: 'assets/filmes/' + (f.capa || f.arquivo.replace(/\.\w+$/, '.jpg')) };
+});
 
 function showFilm(film, autoplay) {
   screen.querySelector('iframe')?.remove();
-  if (film.yt) {
+  if (film.yt || film.ig) {
     player.pause(); player.hidden = true;
     const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + film.yt + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+    frame.src = film.yt
+      ? 'https://www.youtube-nocookie.com/embed/' + film.yt + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '')
+      : 'https://www.instagram.com/reel/' + film.ig + '/embed/';
+    if (film.ig) frame.className = 'instagram';
     frame.title = film.titulo; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
     screen.prepend(frame);
   } else {
@@ -62,7 +68,9 @@ films.forEach((film, index) => {
   const link = document.createElement('a');
   link.href = film.href;
   if (index === 0) link.setAttribute('aria-current', 'true');
-  const img = document.createElement('img'); img.loading = 'lazy'; img.src = film.capa; img.alt = '';
+  let img;
+  if (film.capa) { img = document.createElement('img'); img.loading = 'lazy'; img.src = film.capa; img.alt = ''; }
+  else { img = document.createElement('i'); img.className = 'film-thumb'; img.setAttribute('aria-hidden', 'true'); img.textContent = '▶'; }
   const label = document.createElement('span'); label.textContent = film.titulo;
   link.append(img, label);
   link.addEventListener('click', event => {

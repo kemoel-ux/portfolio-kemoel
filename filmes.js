@@ -12,10 +12,17 @@
 //    { titulo: "Nome", youtube: "https://youtu.be/XXXXXXXXXXX", info: "Cliente · Edição · 2026" },
 //    A capa vem do próprio YouTube. Pode ser vídeo "não listado".
 //
+//  Reel do Instagram (público):
+//    { titulo: "Nome", instagram: "https://www.instagram.com/reel/XXXXXXXXXXX/", info: "Cliente · 2026" },
+//    Para ter miniatura, salve uma imagem em assets/filmes e escreva capa: "nome.jpg".
+//
 //  "info" é opcional, mas ajuda muito: diga o cliente, o que você fez e o ano.
 // ============================================================
 window.FILMES = [
   { titulo: "BC Surf", arquivo: "bc-surf.mp4", info: "" },
+  { titulo: "Diamond · Cobertura duplex", instagram: "https://www.instagram.com/reel/DgP8XJDvbbv/", info: "Imobiliária Diamond Lajeado · 2026" },
+  { titulo: "Diamond · Cobertura no Americano", instagram: "https://www.instagram.com/reel/Dfzn62NhQjR/", info: "Imobiliária Diamond Lajeado · 2026" },
+  { titulo: "Diamond Esmeralda · Depoimento", instagram: "https://www.instagram.com/reel/DgIOoFLQmpx/", info: "Construtora Diamond · 2026" },
   { titulo: "Cultural", arquivo: "cultural.mp4", info: "" },
   { titulo: "Aghata · Loteamento", arquivo: "aghata-loteamento.mp4", info: "" },
   { titulo: "Garden", arquivo: "garden.mp4", info: "" },

@@ -54,3 +54,7 @@
   .film-list a[aria-current=true] img { outline:2px solid var(--accent); outline-offset:2px; }
   .film-list img { width:100%; height:auto; aspect-ratio:3/4; }
 }
+/* Miniatura padrão (reels do Instagram sem capa) */
+.film-thumb { flex:none; width:68px; height:55px; display:grid; place-items:center; font-style:normal; font-size:18px; color:var(--bg); background:linear-gradient(135deg,var(--accent),#6f8256); }
+.screen iframe.instagram { max-width:420px; margin-inline:auto; background:#fff; }
+@media(max-width:650px) { .film-thumb { width:100%; height:auto; aspect-ratio:3/4; font-size:34px; } .screen iframe.instagram { height:min(78vh,640px); } }

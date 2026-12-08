@@ -34,3 +34,23 @@
   .screening-layout { gap:4px; }
   .skill-row { gap:8px; }
 }
+/* Showreel no topo */
+.cover-frame.reel { justify-self:end; width:min(100%, calc(clamp(380px,42vw,640px) * 9 / 16)); }
+.cover-frame.reel video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#080a08; }
+/* Player e legenda dos filmes */
+.screen iframe { width:100%; height:clamp(340px,43vw,640px); border:0; display:block; background:#080a08; }
+.film-caption { padding:16px 0; }
+.film-caption h3 { padding:0; }
+.film-caption p { margin:6px 0 0; color:var(--muted); font-size:14px; }
+.film-caption p:empty { display:none; }
+@media(max-width:650px) {
+  .cover-frame.reel { justify-self:stretch; width:100%; }
+  .cover-frame.reel video { aspect-ratio:4/5; }
+  .screen iframe { height:min(64vh,480px); }
+  /* Lista de filmes no celular: grade com todos os filmes, sem rolagem interna */
+  .film-list { max-height:none; overflow:visible; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; padding:12px 0 0; }
+  .film-list a { flex-direction:column; align-items:stretch; gap:8px; padding:0 0 8px; border-bottom:0; font-size:14px; }
+  .film-list a[aria-current=true] { background:none; }
+  .film-list a[aria-current=true] img { outline:2px solid var(--accent); outline-offset:2px; }
+  .film-list img { width:100%; height:auto; aspect-ratio:3/4; }
+}

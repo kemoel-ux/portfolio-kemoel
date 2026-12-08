@@ -27,21 +27,52 @@ document.querySelectorAll('.project-image img').forEach(img => {
   if (img.complete && img.naturalWidth === 0) fallback();
 });
 
+// Showreel do topo: pausa para quem prefere menos movimento
+const reel = document.querySelector('#showreel');
+if (reel && matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); }
+
+// Filmes: a lista fica em filmes.js
 const filmList = document.querySelector('.film-list');
+const screen = document.querySelector('#screen');
 const player = document.querySelector('#film-player');
 const filmTitle = document.querySelector('#film-title');
-filmList.addEventListener('click', event => {
-  const film = event.target.closest('a');
-  if (!film || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const title = film.textContent.trim();
-  if (!film.hasAttribute('aria-current')) {
-    filmList.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    film.setAttribute('aria-current', 'true');
-    player.poster = film.dataset.poster;
-    player.src = film.href;
-    player.setAttribute('aria-label', title);
-    filmTitle.textContent = title;
+const filmInfo = document.querySelector('#film-info');
+const youtubeId = url => (String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1] || String(url).trim();
+const films = (window.FILMES || []).map(f => f.youtube
+  ? { ...f, yt: youtubeId(f.youtube), href: 'https://www.youtube.com/watch?v=' + youtubeId(f.youtube), capa: f.capa ? 'assets/filmes/' + f.capa : 'https://i.ytimg.com/vi/' + youtubeId(f.youtube) + '/hqdefault.jpg' }
+  : { ...f, href: 'assets/filmes/' + f.arquivo, capa: 'assets/filmes/' + (f.capa || f.arquivo.replace(/\.\w+$/, '.jpg')) });
+
+function showFilm(film, autoplay) {
+  screen.querySelector('iframe')?.remove();
+  if (film.yt) {
+    player.pause(); player.hidden = true;
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + film.yt + '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+    frame.title = film.titulo; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
+    screen.prepend(frame);
+  } else {
+    player.hidden = false; player.poster = film.capa; player.src = film.href; player.setAttribute('aria-label', film.titulo);
+    if (autoplay) player.play().catch(() => player.focus());
   }
-  player.play().catch(() => player.focus());
+  filmTitle.textContent = film.titulo;
+  filmInfo.textContent = film.info || '';
+}
+
+films.forEach((film, index) => {
+  const link = document.createElement('a');
+  link.href = film.href;
+  if (index === 0) link.setAttribute('aria-current', 'true');
+  const img = document.createElement('img'); img.loading = 'lazy'; img.src = film.capa; img.alt = '';
+  const label = document.createElement('span'); label.textContent = film.titulo;
+  link.append(img, label);
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    filmList.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+    showFilm(film, true);
+    if (screen.getBoundingClientRect().top < 0 || matchMedia('(max-width:650px)').matches) screen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  filmList.append(link);
 });
+if (films[0]) showFilm(films[0], false);

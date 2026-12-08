@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kemoel Benke | Videomaker e designer</title>
   <meta name="description" content="Gravação, edição, design e animação. Conheça os filmes e trabalhos de Kemoel Benke.">
+  <link rel="canonical" href="https://kemoel-ux.github.io/portfolio-kemoel/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#111310">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Kemoel Benke">
+  <meta property="og:title" content="Kemoel Benke | Videomaker e designer">
+  <meta property="og:description" content="Filmes para marcas, imóveis e obras. Gravação, edição, motion e 3D em Teutônia, RS.">
+  <meta property="og:url" content="https://kemoel-ux.github.io/portfolio-kemoel/">
+  <meta property="og:image" content="https://kemoel-ux.github.io/portfolio-kemoel/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kemoel Benke, videomaker e designer, com cenas de seus filmes">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="filmes.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -25,33 +41,16 @@
       <p class="intro">Videomaker · Designer · Motion e 3D</p>
       <a class="button" href="#filmes">Assistir aos filmes ↓</a>
     </div>
-    <a class="cover-frame" href="#filmes" aria-label="Ver BC Surf na seleção de filmes">
-      <img src="assets/filmes/bc-surf.jpg" alt="Mar e montanhas ao amanhecer, em um quadro de BC Surf">
-      <span>BC Surf <b aria-hidden="true">↘</b></span>
+    <a class="cover-frame reel" href="#filmes" aria-label="Showreel. Ir para a seleção de filmes">
+      <video id="showreel" src="assets/filmes/showreel.mp4" poster="assets/filmes/showreel.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <span>Showreel <b aria-hidden="true">↘</b></span>
     </a>
   </section>
   <section id="filmes" class="section screening">
     <p class="eyebrow">AUDIOVISUAL</p><h2>Filmes selecionados</h2>
     <div class="screening-layout">
-      <div class="screen"><video id="film-player" controls playsinline preload="none" poster="assets/filmes/bc-surf.jpg" src="assets/filmes/bc-surf.mp4" aria-label="BC Surf"></video><h3 id="film-title" aria-live="polite">BC Surf</h3></div>
+      <div class="screen" id="screen"><video id="film-player" controls playsinline preload="none"></video><div class="film-caption"><h3 id="film-title" aria-live="polite"></h3><p id="film-info"></p></div></div>
       <nav class="film-list" aria-label="Escolher um filme">
-        <a href="assets/filmes/bc-surf.mp4" data-poster="assets/filmes/bc-surf.jpg" aria-current="true"><img loading="lazy" src="assets/filmes/bc-surf.jpg" alt=""><span>BC Surf</span></a>
-        <a href="assets/filmes/cultural.mp4" data-poster="assets/filmes/cultural.jpg"><img loading="lazy" src="assets/filmes/cultural.jpg" alt=""><span>Cultural</span></a>
-        <a href="assets/filmes/aghata-loteamento.mp4" data-poster="assets/filmes/aghata-loteamento.jpg"><img loading="lazy" src="assets/filmes/aghata-loteamento.jpg" alt=""><span>Aghata · Loteamento</span></a>
-        <a href="assets/filmes/garden.mp4" data-poster="assets/filmes/garden.jpg"><img loading="lazy" src="assets/filmes/garden.jpg" alt=""><span>Garden</span></a>
-        <a href="assets/filmes/stw-depoimento.mp4" data-poster="assets/filmes/stw-depoimento.jpg"><img loading="lazy" src="assets/filmes/stw-depoimento.jpg" alt=""><span>STW · Depoimento</span></a>
-        <a href="assets/filmes/regulo-apresentacao.mp4" data-poster="assets/filmes/regulo-apresentacao.jpg"><img loading="lazy" src="assets/filmes/regulo-apresentacao.jpg" alt=""><span>Regulo · Apresentação</span></a>
-        <a href="assets/filmes/life-torre-a.mp4" data-poster="assets/filmes/life-torre-a.jpg"><img loading="lazy" src="assets/filmes/life-torre-a.jpg" alt=""><span>Life · Torre A</span></a>
-        <a href="assets/filmes/mountain-ac-obra.mp4" data-poster="assets/filmes/mountain-ac-obra.jpg"><img loading="lazy" src="assets/filmes/mountain-ac-obra.jpg" alt=""><span>Mountain · Obra</span></a>
-        <a href="assets/filmes/casa-cond-land-house.mp4" data-poster="assets/filmes/casa-cond-land-house.jpg"><img loading="lazy" src="assets/filmes/casa-cond-land-house.jpg" alt=""><span>Casa · Land House</span></a>
-        <a href="assets/filmes/penha-dacao.mp4" data-poster="assets/filmes/penha-dacao.jpg"><img loading="lazy" src="assets/filmes/penha-dacao.jpg" alt=""><span>Penha · Dação</span></a>
-        <a href="assets/filmes/time-1001.mp4" data-poster="assets/filmes/time-1001.jpg"><img loading="lazy" src="assets/filmes/time-1001.jpg" alt=""><span>Time 1001</span></a>
-        <a href="assets/filmes/a658.mp4" data-poster="assets/filmes/a658.jpg"><img loading="lazy" src="assets/filmes/a658.jpg" alt=""><span>A658</span></a>
-        <a href="assets/filmes/d3102.mp4" data-poster="assets/filmes/d3102.jpg"><img loading="lazy" src="assets/filmes/d3102.jpg" alt=""><span>D3102</span></a>
-        <a href="assets/filmes/v4482.mp4" data-poster="assets/filmes/v4482.jpg"><img loading="lazy" src="assets/filmes/v4482.jpg" alt=""><span>V4482</span></a>
-        <a href="assets/filmes/v4727.mp4" data-poster="assets/filmes/v4727.jpg"><img loading="lazy" src="assets/filmes/v4727.jpg" alt=""><span>V4727</span></a>
-        <a href="assets/filmes/v4895.mp4" data-poster="assets/filmes/v4895.jpg"><img loading="lazy" src="assets/filmes/v4895.jpg" alt=""><span>V4895</span></a>
-        <a href="assets/filmes/agenciadores.mp4" data-poster="assets/filmes/agenciadores.jpg"><img loading="lazy" src="assets/filmes/agenciadores.jpg" alt=""><span>Agenciadores</span></a>
       </nav>
     </div>
   </section>
@@ -92,7 +91,7 @@
     <div class="skill-row"><h3>Programas que uso</h3><p>Pacote Adobe (Premiere Pro e After Effects) · DaVinci Resolve · Blender</p></div>
   </section>
   <section id="contato" class="section contact"><p class="eyebrow">CONTATO</p><h2>Vamos <em>conversar?</em></h2>
-    <div class="contact-bottom"><a class="button" href="https://wa.me/5551998671031">Conversar no WhatsApp ↗</a>
+    <div class="contact-bottom"><a class="button" href="https://wa.me/5551998671031?text=Ol%C3%A1%2C%20Kemoel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20v%C3%ADdeo.">Conversar no WhatsApp ↗</a>
     <a class="text-link" href="https://www.instagram.com/kemo_ooo/">Instagram · @kemo_ooo ↗</a>
     <a class="text-link" href="https://www.linkedin.com/in/kemoel-benke-128b37285/">LinkedIn ↗</a></div></section>
 </main>
